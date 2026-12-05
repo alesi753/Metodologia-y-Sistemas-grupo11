@@ -7,8 +7,8 @@ Requisitos: Python 3.12+. La base es SQLite (incluida con Python). La IA es opci
 ```bash
 git clone https://github.com/alesi753/metodologia-y-sistemas-grupo11.git
 cd metodologia-y-sistemas-grupo11
-python3 -m venv .venv
-source .venv/bin/activate          # fish: activate.fish · PowerShell: .venv\Scripts\Activate.ps1
+python3 -m venv .venv              # Windows/Git Bash: py -3.12 -m venv .venv
+source .venv/bin/activate          # Git Bash/Windows: source .venv/Scripts/activate · fish: activate.fish · PowerShell: .venv\Scripts\Activate.ps1
 pip install -r requirements.txt
 cp .env.example .env               # Windows: copy .env.example .env
 python manage.py migrate

@@ -1,4 +1,4 @@
-# Enrutador principal del servidor 
+# Enrutador principal del servidor
 """
 URL configuration for config project.
 
@@ -15,15 +15,22 @@ Including another URLconf
     1. Import the include() function: from django.urls import include, path
     2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
 """
-from django.conf import settings
-from django.conf.urls.static import static
-from django.contrib import admin
+
+from django.conf import (
+    settings,
+)  # permite acceder a la configuración del proyecto Django, incluyendo variables como DEBUG, MEDIA_URL, MEDIA_ROOT, etc.
+from django.conf.urls.static import (
+    static,
+)  # cuando estas en modo debug, sirve los archivos subidos (programas, material, prácticas) desde el servidor de desarrollo de Django. En producción, esto lo hace el servidor web (como Nginx o Apache) y no Django.
+from django.contrib import (
+    admin,
+)  # permite acceder a la interfaz de administración de Django, donde se pueden gestionar los modelos y datos de la aplicación.
 from django.urls import include, path
 
-urlpatterns = [
-    path('admin/', admin.site.urls),
-    path('accounts/', include('django.contrib.auth.urls')),
-    path('', include('aula.urls')),
+urlpatterns = [  # es una lista de patrones de URL y las vistas que corresponden a esos patrones.
+    path("admin/", admin.site.urls),
+    path("accounts/", include("django.contrib.auth.urls")),
+    path("", include("aula.urls")),
 ]
 
 # En desarrollo Django sirve los archivos subidos (programas, material, prácticas).
